@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NetGuard – Network Intrusion Detection System</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <span class="logo">🛡️ NetGuard</span>
+      <span class="tagline">Network Intrusion Detection System</span>
+    </div>
+    <div class="live-badge">● LIVE MONITORING</div>
+  </header>
+
+  <!-- Stats Row -->
+  <section class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Threats Today</div>
+      <div class="stat-value" id="total-today">0</div>
+    </div>
+    <div class="stat-card critical">
+      <div class="stat-label">Critical</div>
+      <div class="stat-value" id="total-critical">0</div>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Warning</div>
+      <div class="stat-value" id="total-warning">0</div>
+    </div>
+    <div class="stat-card info">
+      <div class="stat-label">Status</div>
+      <div class="stat-value" style="font-size:1rem;">🟢 Active</div>
+    </div>
+  </section>
+
+  <!-- Simulator Buttons -->
+  <section class="simulator-section">
+    <h2>⚡ Attack Simulator</h2>
+    <p>Simulate attacks to see real-time detection in action</p>
+    <div class="sim-buttons">
+      <button class="sim-btn critical" onclick="simulate('port-scan')">🔍 Simulate Port Scan</button>
+      <button class="sim-btn critical" onclick="simulate('brute-force')">🔐 Simulate Brute Force</button>
+      <button class="sim-btn warning" onclick="simulate('flood')">🌊 Simulate DDoS Flood</button>
+    </div>
+    <div id="sim-status"></div>
+  </section>
+
+  <!-- Threat Log Table -->
+  <section class="table-section">
+    <h2>🚨 Live Threat Log</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>IP Address</th>
+          <th>Attack Type</th>
+          <th>Severity</th>
+          <th>Port</th>
+          <th>Country</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody id="threat-table-body">
+        <tr><td colspan="7" style="text-align:center;color:#888;">No threats detected yet. Run a simulation above!</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
